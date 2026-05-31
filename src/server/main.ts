@@ -1,3 +1,4 @@
+import cors from "cors";
 import express from "express";
 
 import { createGamesApi } from "./api/games-api";
@@ -9,6 +10,13 @@ import { SqliteEventStore } from "./storage/sqlite-event-store";
 import { SqliteGameSessionStore } from "./storage/sqlite-game-session-store";
 
 const app = express();
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: false,
+  }),
+);
 
 app.use(express.json());
 
