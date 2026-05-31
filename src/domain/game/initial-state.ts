@@ -2,15 +2,21 @@ import type { GameState } from "./game-state";
 
 export const DEFAULT_PERIOD_LENGTH_MS = 12 * 60 * 1000;
 
-export function createInitialGameState(): GameState {
+export type CreateInitialGameStateOptions = {
+  gameId?: string;
+  homeTeamName?: string;
+  awayTeamName?: string;
+};
+
+export function createInitialGameState(options: CreateInitialGameStateOptions = {}): GameState {
   return {
-    gameId: "game_1",
+    gameId: options.gameId ?? "game_1",
 
     status: "not_started",
 
     home: {
       id: "home",
-      name: "Home",
+      name: options.homeTeamName ?? "Home",
       score: 0,
       fouls: 0,
       timeouts: 7,
@@ -18,7 +24,7 @@ export function createInitialGameState(): GameState {
 
     away: {
       id: "away",
-      name: "Away",
+      name: options.awayTeamName ?? "Away",
       score: 0,
       fouls: 0,
       timeouts: 7,

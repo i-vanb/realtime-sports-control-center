@@ -2,6 +2,7 @@ import type { GameCommand } from "../../domain/game/game-command";
 import type { GameEvent } from "../../domain/game/game-event";
 import type { GameState } from "../../domain/game/game-state";
 import { createInitialGameState } from "../../domain/game/initial-state";
+import type { CreateInitialGameStateOptions } from "../../domain/game/initial-state";
 import { applyGameEvent } from "../../domain/game/reducer";
 import { type GameEngineResult, handleGameCommand } from "../game-engine/game-engine";
 import type { EventStore } from "../storage/event-store";
@@ -9,14 +10,23 @@ import type { EventStore } from "../storage/event-store";
 export class GameRuntime {
   private readonly gameId: string;
   private readonly eventStore: EventStore;
+  private readonly initialStateOptions: CreateInitialGameStateOptions;
   private state: GameState;
   private events: GameEvent[] = [];
   private isRestored = false;
 
-  constructor(gameId: string, eventStore: EventStore) {
+  constructor(
+    gameId: string,
+    eventStore: EventStore,
+    initialStateOptions: CreateInitialGameStateOptions = {},
+  ) {
     this.gameId = gameId;
     this.eventStore = eventStore;
-    this.state = createInitialGameState();
+    this.initialStateOptions = {
+      ...initialStateOptions,
+      gameId,
+    };
+    this.state = createInitialGameState(this.initialStateOptions);
   }
 
   async restore(): Promise<void> {
@@ -25,7 +35,7 @@ export class GameRuntime {
     }
 
     this.events = await this.eventStore.loadEvents(this.gameId);
-    this.state = rebuildState(createInitialGameState(), this.events);
+    this.state = rebuildState(createInitialGameState(this.initialStateOptions), this.events);
     this.isRestored = true;
   }
 
@@ -76,7 +86,7 @@ export class GameRuntime {
     await this.eventStore.deleteLastEvent(this.gameId);
 
     this.events = this.events.slice(0, -1);
-    this.state = rebuildState(createInitialGameState(), this.events);
+    this.state = rebuildState(createInitialGameState(this.initialStateOptions), this.events);
 
     return {
       ok: true,
