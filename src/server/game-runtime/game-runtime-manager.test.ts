@@ -2,12 +2,26 @@ import { describe, expect, it } from "vitest";
 
 import type { GameCommand } from "../../domain/game/game-command";
 import { InMemoryEventStore } from "../storage/in-memory-event-store";
+import { InMemoryGameSessionStore } from "../storage/in-memory-game-session-store";
 import { GameRuntimeManager } from "./game-runtime-manager";
 
 describe("GameRuntimeManager", () => {
   it("keeps different games isolated", async () => {
     const eventStore = new InMemoryEventStore();
-    const manager = new GameRuntimeManager(eventStore);
+    const sessionStore = new InMemoryGameSessionStore();
+    const manager = new GameRuntimeManager(eventStore, sessionStore);
+
+    const firstGame = await manager.createGame({
+      courtId: "court_1",
+      homeTeamName: "Spurs",
+      awayTeamName: "Knicks",
+    });
+
+    const secondGame = await manager.createGame({
+      courtId: "court_2",
+      homeTeamName: "Lakers",
+      awayTeamName: "Celtics",
+    });
 
     const addHomePoints: GameCommand = {
       type: "ADD_POINTS",
@@ -15,12 +29,12 @@ describe("GameRuntimeManager", () => {
       points: 2,
     };
 
-    await manager.getRuntime("game_1").execute(addHomePoints);
+    await manager.executeCommand(firstGame.session.id, addHomePoints);
 
-    const game1State = await manager.getGameState("game_1");
-    const game2State = await manager.getGameState("game_2");
+    const firstSnapshot = await manager.getSnapshot(firstGame.session.id);
+    const secondSnapshot = await manager.getSnapshot(secondGame.session.id);
 
-    expect(game1State.home.score).toBe(2);
-    expect(game2State.home.score).toBe(0);
+    expect(firstSnapshot?.state.home.score).toBe(2);
+    expect(secondSnapshot?.state.home.score).toBe(0);
   });
 });
