@@ -24,17 +24,7 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-
-    "paths": {
-      "@sdk/*": ["./src/sdk/*"],
-      "@core/*": ["./src/sdk/core/*"],
-      "@transport/*": ["./src/sdk/transport/*"],
-      "@storage/*": ["./src/sdk/storage/*"],
-      "@collectors/*": ["./src/sdk/collectors/*"],
-      "@sdk-types/*": ["./src/sdk/types/*"],
-      "@utils/*": ["./src/sdk/utils/*"]
-    }
+    "noImplicitOverride": true
   },
   "include": ["src"]
 }
