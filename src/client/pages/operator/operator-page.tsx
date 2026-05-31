@@ -5,6 +5,9 @@ import { useParams } from "react-router-dom";
 import type { GameCommand } from "../../../domain/game/game-command";
 import { useGameEvents } from "../../features/subscribe-game-events/use-game-events";
 import { sendGameCommand } from "../../shared/api/game-api";
+import { formatClock } from "../../shared/lib/format-clock";
+import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock";
+import { useNow } from "../../shared/lib/use-now";
 import { TeamControls } from "./team-controls.tsx";
 
 export function OperatorPage() {
@@ -12,6 +15,7 @@ export function OperatorPage() {
   const { snapshot, connectionStatus, error } = useGameEvents(gameId ?? null);
   const [commandError, setCommandError] = useState<string | null>(null);
   const [isSendingCommand, setIsSendingCommand] = useState(false);
+  const now = useNow();
 
   async function handleCommand(command: GameCommand): Promise<void> {
     if (!gameId) {
@@ -48,6 +52,8 @@ export function OperatorPage() {
     return <p>Loading game...</p>;
   }
 
+  const displayRemainingMs = getDisplayRemainingMs(snapshot.state.clock, now);
+
   return (
     <main>
       <h1>Operator Panel</h1>
@@ -55,6 +61,10 @@ export function OperatorPage() {
       <p>Connection: {connectionStatus}</p>
 
       {commandError ? <p>Command error: {commandError}</p> : null}
+
+      <p>Clock: {formatClock(displayRemainingMs)}</p>
+      <p>Status: {snapshot.state.status}</p>
+      <p>Clock running: {snapshot.state.clock.isRunning ? "yes" : "no"}</p>
 
       <section>
         <h2>
