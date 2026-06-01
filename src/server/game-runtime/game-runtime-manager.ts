@@ -1,5 +1,6 @@
 import type { GameSession } from "../../domain/game-session/game-session";
 import type { GameCommand } from "../../domain/game/game-command";
+import type { GameEvent } from "../../domain/game/game-event.ts";
 import type { GameState } from "../../domain/game/game-state";
 import type { GameEngineResult } from "../game-engine/game-engine";
 import type { EventStore } from "../storage/event-store";
@@ -84,5 +85,17 @@ export class GameRuntimeManager {
     this.runtimes.set(session.id, runtime);
 
     return runtime;
+  }
+
+  async getGameEvents(gameId: string): Promise<GameEvent[] | null> {
+    const session = await this.sessionStore.getSession(gameId);
+
+    if (!session) {
+      return null;
+    }
+
+    const runtime = this.getOrCreateRuntime(session);
+
+    return runtime.getEvents();
   }
 }

@@ -46,6 +46,21 @@ export function createGamesApi(gameService: GameService, sseHub: InMemorySseHub)
     response.json(result);
   });
 
+  router.get("/games/:gameId/history", async (request, response) => {
+    const events = await gameService.getGameEvents(request.params.gameId);
+
+    if (!events) {
+      response.status(404).json({
+        error: "Game not found",
+      });
+      return;
+    }
+
+    response.json({
+      events,
+    });
+  });
+
   router.get("/games/:gameId/events", async (request, response) => {
     const snapshot = await gameService.getGameSnapshot(request.params.gameId);
 

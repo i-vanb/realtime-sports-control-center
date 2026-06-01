@@ -65,4 +65,8 @@ export class GameService {
 
     return result;
   }
+
+  async getGameEvents(gameId: string): Promise<GameEvent[] | null> {
+    return this.runtimeManager.getGameEvents(gameId);
+  }
 }

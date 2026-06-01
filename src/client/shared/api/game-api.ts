@@ -1,5 +1,6 @@
 import type { GameSession } from "../../../domain/game-session/game-session";
 import type { GameCommand } from "../../../domain/game/game-command";
+import type { GameEvent } from "../../../domain/game/game-event.ts";
 import type { GameState } from "../../../domain/game/game-state";
 
 export type GameSnapshot = {
@@ -23,6 +24,10 @@ export type CommandResult =
       reason: string;
       state?: GameState;
     };
+
+export type GameHistoryResponse = {
+  events: GameEvent[];
+};
 
 const API_BASE_URL = "http://localhost:3001/api";
 
@@ -95,4 +100,10 @@ function getErrorMessage(data: unknown): string {
   }
 
   return "Request failed";
+}
+
+export async function getGameHistory(gameId: string): Promise<GameHistoryResponse> {
+  const response = await fetch(`${API_BASE_URL}/games/${gameId}/history`);
+
+  return readJson<GameHistoryResponse>(response);
 }
