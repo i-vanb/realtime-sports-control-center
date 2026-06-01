@@ -1,0 +1,23 @@
+.scoreboard-page {
+  display: grid;
+  gap: 24px;
+}
+
+.scoreboard-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scoreboard-page__title {
+  margin: 0;
+}
+
+.scoreboard-page__status {
+  color: #94a3b8;
+}
+
+.scoreboard-page__content {
+  display: grid;
+  justify-content: center;
+}

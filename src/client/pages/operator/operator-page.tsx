@@ -7,8 +7,8 @@ import { useGameEvents } from "../../features/subscribe-game-events/use-game-eve
 import { sendGameCommand } from "../../shared/api/game-api";
 import { EventLog } from "../../widgets/event-log/event-log.tsx";
 import { LiveScoreboard } from "../../widgets/live-scoreboard/live-scoreboard.tsx";
-import "./operator-page.css";
 import { TeamControls } from "./team-controls.tsx";
+import "./operator-page.css";
 
 export function OperatorPage() {
   const { gameId } = useParams();
@@ -74,53 +74,55 @@ export function OperatorPage() {
           <section className="operator-page__game-controls">
             <h2>Game Controls</h2>
 
-            <button
-              className="operator-page__button"
-              disabled={isSendingCommand}
-              onClick={() => void handleCommand({ type: "START_GAME" })}
-            >
-              Start Game
-            </button>
+            <div className="operator-page__button-row">
+              <button
+                className="operator-page__button"
+                disabled={isSendingCommand}
+                onClick={() => void handleCommand({ type: "START_GAME" })}
+              >
+                Start Game
+              </button>
 
-            <button
-              className="operator-page__button"
-              disabled={isSendingCommand}
-              onClick={() => void handleCommand({ type: "START_CLOCK" })}
-            >
-              Start Clock
-            </button>
+              <button
+                className="operator-page__button"
+                disabled={isSendingCommand}
+                onClick={() => void handleCommand({ type: "START_CLOCK" })}
+              >
+                Start Clock
+              </button>
 
-            <button
-              className="operator-page__button"
-              disabled={isSendingCommand}
-              onClick={() => void handleCommand({ type: "STOP_CLOCK" })}
-            >
-              Stop Clock
-            </button>
+              <button
+                className="operator-page__button"
+                disabled={isSendingCommand}
+                onClick={() => void handleCommand({ type: "STOP_CLOCK" })}
+              >
+                Stop Clock
+              </button>
 
-            <button
-              className="operator-page__button"
-              disabled={isSendingCommand}
-              onClick={() => void handleCommand({ type: "END_PERIOD" })}
-            >
-              End Period
-            </button>
+              <button
+                className="operator-page__button"
+                disabled={isSendingCommand}
+                onClick={() => void handleCommand({ type: "END_PERIOD" })}
+              >
+                End Period
+              </button>
 
-            <button
-              className="operator-page__button"
-              disabled={isSendingCommand}
-              onClick={() => void handleCommand({ type: "UNDO" })}
-            >
-              Undo
-            </button>
+              <button
+                className="operator-page__button"
+                disabled={isSendingCommand}
+                onClick={() => void handleCommand({ type: "UNDO" })}
+              >
+                Undo
+              </button>
 
-            <button
-              className="operator-page__button"
-              disabled={isSendingCommand}
-              onClick={() => void handleCommand({ type: "FINISH_GAME" })}
-            >
-              Finish Game
-            </button>
+              <button
+                className="operator-page__button"
+                disabled={isSendingCommand}
+                onClick={() => void handleCommand({ type: "FINISH_GAME" })}
+              >
+                Finish Game
+              </button>
+            </div>
           </section>
 
           <TeamControls

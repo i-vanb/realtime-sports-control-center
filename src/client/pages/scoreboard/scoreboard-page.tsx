@@ -1,16 +1,13 @@
 import { Link, useParams } from "react-router-dom";
 
 import { useGameEvents } from "../../features/subscribe-game-events/use-game-events";
-import { formatClock } from "../../shared/lib/format-clock.ts";
-import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock.ts";
-import { useNow } from "../../shared/lib/use-now.ts";
 import { EventLog } from "../../widgets/event-log/event-log.tsx";
 import { LiveScoreboard } from "../../widgets/live-scoreboard/live-scoreboard.tsx";
+import "./scoreboard-page.css";
 
 export function ScoreboardPage() {
   const { gameId } = useParams();
   const { snapshot, events, connectionStatus, error } = useGameEvents(gameId ?? null);
-  const now = useNow();
 
   if (!gameId) {
     return <h1>Select game for Live Scoreboard</h1>;
@@ -24,21 +21,20 @@ export function ScoreboardPage() {
     return <p>Loading scoreboard...</p>;
   }
 
-  const displayRemainingMs = getDisplayRemainingMs(snapshot.state.clock, now);
-
   return (
-    <main>
-      <h1>Live Scoreboard</h1>
+    <main className="scoreboard-page">
+      <header className="scoreboard-page__header">
+        <div>
+          <h1 className="scoreboard-page__title">Live Scoreboard</h1>
+          <p className="scoreboard-page__status">Connection: {connectionStatus}</p>
+        </div>
 
-      <p>
         <Link to={`/operator/${gameId}`}>Open Operator Panel</Link>
-      </p>
+      </header>
 
-      <p>Connection: {connectionStatus}</p>
-
-      <h3>{formatClock(displayRemainingMs)}</h3>
-
-      <LiveScoreboard state={snapshot.state} />
+      <div className="scoreboard-page__content">
+        <LiveScoreboard state={snapshot.state} />
+      </div>
 
       <EventLog events={events} />
     </main>
