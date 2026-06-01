@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-import { createGame } from "../../shared/api/game-api";
+import type { GameSession } from "../../../domain/game-session/game-session";
+import { createGame, listGames } from "../../shared/api/game-api";
 
 export function CreateGamePage() {
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ export function CreateGamePage() {
   const [awayTeamName, setAwayTeamName] = useState("Knicks");
   const [error, setError] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [games, setGames] = useState<GameSession[]>([]);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,6 +35,26 @@ export function CreateGamePage() {
       setIsCreating(false);
     }
   }
+
+  useEffect(() => {
+    let isActive = true;
+
+    async function loadGames(): Promise<void> {
+      const response = await listGames();
+
+      if (!isActive) {
+        return;
+      }
+
+      setGames(response.games);
+    }
+
+    void loadGames();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   return (
     <main>
@@ -60,6 +82,24 @@ export function CreateGamePage() {
           {isCreating ? "Creating..." : "Create Game"}
         </button>
       </form>
+
+      <section>
+        <h2>Existing Games</h2>
+
+        {games.length === 0 ? (
+          <p>No games yet.</p>
+        ) : (
+          <ul>
+            {games.map((game) => (
+              <li key={game.id}>
+                {game.homeTeamName} vs {game.awayTeamName} · {game.courtId}{" "}
+                <Link to={`/operator/${game.id}`}>Operator</Link>{" "}
+                <Link to={`/scoreboard/${game.id}`}>Scoreboard</Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </main>
   );
 }

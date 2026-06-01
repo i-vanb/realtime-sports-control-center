@@ -1,4 +1,5 @@
 import type { GameEvent } from "../../../domain/game/game-event";
+import "./event-log.css";
 
 type EventLogProps = {
   events: GameEvent[];
@@ -6,17 +7,23 @@ type EventLogProps = {
 
 export function EventLog({ events }: EventLogProps) {
   if (events.length === 0) {
-    return <p>No events yet.</p>;
+    return (
+      <section className="event-log">
+        <h2 className="event-log__title">Event Log</h2>
+        <p className="event-log__empty">No events yet.</p>
+      </section>
+    );
   }
 
   return (
-    <section>
-      <h2>Event Log</h2>
+    <section className="event-log">
+      <h2 className="event-log__title">Event Log</h2>
 
-      <ol>
+      <ol className="event-log__list">
         {events.map((event) => (
-          <li key={event.id}>
-            v{event.version} · {formatEvent(event)}
+          <li className="event-log__item" key={event.id}>
+            <span className="event-log__version">v{event.version}</span>
+            <span className="event-log__text">{formatEvent(event)}</span>
           </li>
         ))}
       </ol>

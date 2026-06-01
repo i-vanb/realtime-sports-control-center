@@ -1,0 +1,44 @@
+.event-log {
+  max-width: 960px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  background: #0f172a;
+}
+
+.event-log__title {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.event-log__empty {
+  color: #94a3b8;
+}
+
+.event-log__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-log__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  background: #111827;
+}
+
+.event-log__version {
+  color: #93c5fd;
+  font-variant-numeric: tabular-nums;
+}
+
+.event-log__text {
+  color: #e5e7eb;
+}
