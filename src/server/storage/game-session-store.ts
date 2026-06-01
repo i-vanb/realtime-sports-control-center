@@ -12,4 +12,6 @@ export type GameSessionStore = {
   getSession(gameId: string): Promise<GameSession | null>;
 
   updateSessionStatus(gameId: string, status: GameSession["status"]): Promise<void>;
+
+  listSessions(): Promise<GameSession[]>;
 };

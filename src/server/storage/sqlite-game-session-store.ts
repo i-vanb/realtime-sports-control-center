@@ -96,6 +96,28 @@ export class SqliteGameSessionStore implements GameSessionStore {
       )
       .run(status, gameId);
   }
+
+  async listSessions(): Promise<GameSession[]> {
+    await resolve();
+
+    const rows = this.database
+      .prepare(
+        `
+        SELECT
+          id,
+          court_id,
+          home_team_name,
+          away_team_name,
+          status,
+          created_at
+        FROM game_sessions
+        ORDER BY created_at DESC
+      `,
+      )
+      .all() as GameSessionRow[];
+
+    return rows.map(mapRowToGameSession);
+  }
 }
 
 function mapRowToGameSession(row: GameSessionRow): GameSession {

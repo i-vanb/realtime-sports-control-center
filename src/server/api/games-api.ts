@@ -20,6 +20,14 @@ export function createGamesApi(gameService: GameService, sseHub: InMemorySseHub)
     }
   });
 
+  router.get("/games", async (_request, response) => {
+    const games = await gameService.listGames();
+
+    response.json({
+      games,
+    });
+  });
+
   router.get("/games/:gameId", async (request, response) => {
     const snapshot = await gameService.getGameSnapshot(request.params.gameId);
 

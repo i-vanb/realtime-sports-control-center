@@ -98,4 +98,8 @@ export class GameRuntimeManager {
 
     return runtime.getEvents();
   }
+
+  async listGames(): Promise<GameSession[]> {
+    return this.sessionStore.listSessions();
+  }
 }

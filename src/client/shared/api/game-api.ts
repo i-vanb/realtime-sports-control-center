@@ -29,6 +29,10 @@ export type GameHistoryResponse = {
   events: GameEvent[];
 };
 
+export type GamesListResponse = {
+  games: GameSession[];
+};
+
 const API_BASE_URL = "http://localhost:3001/api";
 
 export async function createGame(input: CreateGameInput): Promise<GameSnapshot> {
@@ -106,4 +110,10 @@ export async function getGameHistory(gameId: string): Promise<GameHistoryRespons
   const response = await fetch(`${API_BASE_URL}/games/${gameId}/history`);
 
   return readJson<GameHistoryResponse>(response);
+}
+
+export async function listGames(): Promise<GamesListResponse> {
+  const response = await fetch(`${API_BASE_URL}/games`);
+
+  return readJson<GamesListResponse>(response);
 }

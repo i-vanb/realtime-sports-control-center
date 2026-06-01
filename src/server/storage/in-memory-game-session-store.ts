@@ -41,6 +41,12 @@ export class InMemoryGameSessionStore implements GameSessionStore {
       status,
     });
   }
+
+  async listSessions(): Promise<GameSession[]> {
+    await resolve();
+
+    return [...this.sessionsById.values()];
+  }
 }
 
 async function resolve(): Promise<void> {
