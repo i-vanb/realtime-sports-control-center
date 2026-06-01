@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import type { GameCommand } from "../../../domain/game/game-command";
 import { useGameEvents } from "../../features/subscribe-game-events/use-game-events";
@@ -59,6 +59,9 @@ export function OperatorPage() {
   return (
     <main>
       <h1>Operator Panel</h1>
+      <p>
+        <Link to={`/scoreboard/${gameId}`}>Open Scoreboard</Link>
+      </p>
 
       <p>Connection: {connectionStatus}</p>
 

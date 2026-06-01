@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import { useGameEvents } from "../../features/subscribe-game-events/use-game-events";
 import { formatClock } from "../../shared/lib/format-clock.ts";
@@ -29,6 +29,10 @@ export function ScoreboardPage() {
   return (
     <main>
       <h1>Live Scoreboard</h1>
+
+      <p>
+        <Link to={`/operator/${gameId}`}>Open Operator Panel</Link>
+      </p>
 
       <p>Connection: {connectionStatus}</p>
 
