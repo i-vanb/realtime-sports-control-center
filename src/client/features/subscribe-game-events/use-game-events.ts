@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 
+import type { GameEvent } from "../../../domain/game/game-event.ts";
 import type { ServerMessage } from "../../../domain/game/server-message";
-import type { GameSnapshot } from "../../shared/api/game-api";
+import { type GameSnapshot, getGameHistory } from "../../shared/api/game-api";
 import { createGameEventsUrl, getGameSnapshot } from "../../shared/api/game-api";
 
 export type ConnectionStatus = "idle" | "connecting" | "connected" | "disconnected" | "error";
 
 export type UseGameEventsResult = {
   snapshot: GameSnapshot | null;
+  events: GameEvent[];
   connectionStatus: ConnectionStatus;
   error: string | null;
 };
@@ -15,6 +17,7 @@ export type UseGameEventsResult = {
 export function useGameEvents(gameId: string | null): UseGameEventsResult {
   const [snapshot, setSnapshot] = useState<GameSnapshot | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("idle");
+  const [events, setEvents] = useState<GameEvent[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,13 +34,17 @@ export function useGameEvents(gameId: string | null): UseGameEventsResult {
         setConnectionStatus("connecting");
         setError(null);
 
-        const initialSnapshot = await getGameSnapshot(activeGameId);
+        const [initialSnapshot, history] = await Promise.all([
+          getGameSnapshot(activeGameId),
+          getGameHistory(activeGameId),
+        ]);
 
         if (!isActive) {
           return;
         }
 
         setSnapshot(initialSnapshot);
+        setEvents(history.events);
 
         eventSource = new EventSource(createGameEventsUrl(activeGameId));
 
@@ -72,6 +79,12 @@ export function useGameEvents(gameId: string | null): UseGameEventsResult {
               };
             });
           }
+
+          if (message.type === "GAME_UPDATED" && message.event) {
+            const nextEvent = message.event;
+
+            setEvents((currentEvents) => [...currentEvents, nextEvent]);
+          }
         };
 
         eventSource.onerror = () => {
@@ -102,6 +115,7 @@ export function useGameEvents(gameId: string | null): UseGameEventsResult {
 
   return {
     snapshot: gameId ? snapshot : null,
+    events: gameId ? events : [],
     connectionStatus: gameId ? connectionStatus : "idle",
     error: gameId ? error : null,
   };

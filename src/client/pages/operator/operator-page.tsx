@@ -8,11 +8,12 @@ import { sendGameCommand } from "../../shared/api/game-api";
 import { formatClock } from "../../shared/lib/format-clock";
 import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock";
 import { useNow } from "../../shared/lib/use-now";
+import { EventLog } from "../../widgets/event-log/event-log.tsx";
 import { TeamControls } from "./team-controls.tsx";
 
 export function OperatorPage() {
   const { gameId } = useParams();
-  const { snapshot, connectionStatus, error } = useGameEvents(gameId ?? null);
+  const { snapshot, events, connectionStatus, error } = useGameEvents(gameId ?? null);
   const [commandError, setCommandError] = useState<string | null>(null);
   const [isSendingCommand, setIsSendingCommand] = useState(false);
   const now = useNow();
@@ -137,6 +138,8 @@ export function OperatorPage() {
           void handleCommand(command);
         }}
       />
+
+      <EventLog events={events} />
     </main>
   );
 }

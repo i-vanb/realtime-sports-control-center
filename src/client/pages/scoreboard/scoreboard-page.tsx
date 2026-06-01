@@ -4,10 +4,11 @@ import { useGameEvents } from "../../features/subscribe-game-events/use-game-eve
 import { formatClock } from "../../shared/lib/format-clock.ts";
 import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock.ts";
 import { useNow } from "../../shared/lib/use-now.ts";
+import { EventLog } from "../../widgets/event-log/event-log.tsx";
 
 export function ScoreboardPage() {
   const { gameId } = useParams();
-  const { snapshot, connectionStatus, error } = useGameEvents(gameId ?? null);
+  const { snapshot, events, connectionStatus, error } = useGameEvents(gameId ?? null);
   const now = useNow();
 
   if (!gameId) {
@@ -42,6 +43,8 @@ export function ScoreboardPage() {
           Period {snapshot.state.period.current} / {snapshot.state.period.total}
         </p>
       </section>
+
+      <EventLog events={events} />
     </main>
   );
 }
