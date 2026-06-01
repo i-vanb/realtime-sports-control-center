@@ -5,11 +5,9 @@ import { Link, useParams } from "react-router-dom";
 import type { GameCommand } from "../../../domain/game/game-command";
 import { useGameEvents } from "../../features/subscribe-game-events/use-game-events";
 import { sendGameCommand } from "../../shared/api/game-api";
-import { formatClock } from "../../shared/lib/format-clock";
-import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock";
-import { useNow } from "../../shared/lib/use-now";
 import { EventLog } from "../../widgets/event-log/event-log.tsx";
 import { LiveScoreboard } from "../../widgets/live-scoreboard/live-scoreboard.tsx";
+import "./operator-page.css";
 import { TeamControls } from "./team-controls.tsx";
 
 export function OperatorPage() {
@@ -17,7 +15,6 @@ export function OperatorPage() {
   const { snapshot, events, connectionStatus, error } = useGameEvents(gameId ?? null);
   const [commandError, setCommandError] = useState<string | null>(null);
   const [isSendingCommand, setIsSendingCommand] = useState(false);
-  const now = useNow();
 
   async function handleCommand(command: GameCommand): Promise<void> {
     if (!gameId) {
@@ -54,87 +51,97 @@ export function OperatorPage() {
     return <p>Loading game...</p>;
   }
 
-  const displayRemainingMs = getDisplayRemainingMs(snapshot.state.clock, now);
-
   return (
-    <main>
-      <h1>Operator Panel</h1>
-      <p>
+    <main className="operator-page">
+      <header className="operator-page__header">
+        <div>
+          <h1 className="operator-page__title">Operator Panel</h1>
+          <p className="operator-page__status">Connection: {connectionStatus}</p>
+        </div>
+
         <Link to={`/scoreboard/${gameId}`}>Open Scoreboard</Link>
-      </p>
+      </header>
 
-      <p>Connection: {connectionStatus}</p>
+      {commandError ? <p className="operator-page__error">Command error: {commandError}</p> : null}
 
-      {commandError ? <p>Command error: {commandError}</p> : null}
+      <div className="operator-page__grid">
+        <div>
+          <LiveScoreboard state={snapshot.state} />
+          <EventLog events={events} />
+        </div>
 
-      <p>Clock: {formatClock(displayRemainingMs)}</p>
-      <p>Status: {snapshot.state.status}</p>
-      <p>Clock running: {snapshot.state.clock.isRunning ? "yes" : "no"}</p>
+        <aside className="operator-page__controls">
+          <section className="operator-page__game-controls">
+            <h2>Game Controls</h2>
 
-      <LiveScoreboard state={snapshot.state} />
+            <button
+              className="operator-page__button"
+              disabled={isSendingCommand}
+              onClick={() => void handleCommand({ type: "START_GAME" })}
+            >
+              Start Game
+            </button>
 
-      <section>
-        <h2>Game Controls</h2>
+            <button
+              className="operator-page__button"
+              disabled={isSendingCommand}
+              onClick={() => void handleCommand({ type: "START_CLOCK" })}
+            >
+              Start Clock
+            </button>
 
-        <button
-          disabled={isSendingCommand}
-          onClick={() => void handleCommand({ type: "START_GAME" })}
-        >
-          Start Game
-        </button>
+            <button
+              className="operator-page__button"
+              disabled={isSendingCommand}
+              onClick={() => void handleCommand({ type: "STOP_CLOCK" })}
+            >
+              Stop Clock
+            </button>
 
-        <button
-          disabled={isSendingCommand}
-          onClick={() => void handleCommand({ type: "START_CLOCK" })}
-        >
-          Start Clock
-        </button>
+            <button
+              className="operator-page__button"
+              disabled={isSendingCommand}
+              onClick={() => void handleCommand({ type: "END_PERIOD" })}
+            >
+              End Period
+            </button>
 
-        <button
-          disabled={isSendingCommand}
-          onClick={() => void handleCommand({ type: "STOP_CLOCK" })}
-        >
-          Stop Clock
-        </button>
+            <button
+              className="operator-page__button"
+              disabled={isSendingCommand}
+              onClick={() => void handleCommand({ type: "UNDO" })}
+            >
+              Undo
+            </button>
 
-        <button
-          disabled={isSendingCommand}
-          onClick={() => void handleCommand({ type: "END_PERIOD" })}
-        >
-          End Period
-        </button>
+            <button
+              className="operator-page__button"
+              disabled={isSendingCommand}
+              onClick={() => void handleCommand({ type: "FINISH_GAME" })}
+            >
+              Finish Game
+            </button>
+          </section>
 
-        <button disabled={isSendingCommand} onClick={() => void handleCommand({ type: "UNDO" })}>
-          Undo
-        </button>
+          <TeamControls
+            team="home"
+            teamName={snapshot.state.home.name}
+            disabled={isSendingCommand}
+            onCommand={(command) => {
+              void handleCommand(command);
+            }}
+          />
 
-        <button
-          disabled={isSendingCommand}
-          onClick={() => void handleCommand({ type: "FINISH_GAME" })}
-        >
-          Finish Game
-        </button>
-      </section>
-
-      <TeamControls
-        team="home"
-        teamName={snapshot.state.home.name}
-        disabled={isSendingCommand}
-        onCommand={(command) => {
-          void handleCommand(command);
-        }}
-      />
-
-      <TeamControls
-        team="away"
-        teamName={snapshot.state.away.name}
-        disabled={isSendingCommand}
-        onCommand={(command) => {
-          void handleCommand(command);
-        }}
-      />
-
-      <EventLog events={events} />
+          <TeamControls
+            team="away"
+            teamName={snapshot.state.away.name}
+            disabled={isSendingCommand}
+            onCommand={(command) => {
+              void handleCommand(command);
+            }}
+          />
+        </aside>
+      </div>
     </main>
   );
 }

@@ -1,0 +1,68 @@
+.operator-page {
+  display: grid;
+  gap: 24px;
+}
+
+.operator-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.operator-page__title {
+  margin: 0;
+}
+
+.operator-page__status {
+  color: #94a3b8;
+}
+
+.operator-page__error {
+  padding: 12px;
+  border: 1px solid #7f1d1d;
+  border-radius: 12px;
+  background: #450a0a;
+  color: #fecaca;
+}
+
+.operator-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 960px) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.operator-page__controls {
+  display: grid;
+  gap: 16px;
+}
+
+.operator-page__game-controls {
+  padding: 20px;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  background: #0f172a;
+}
+
+.operator-page__game-controls-title {
+  margin: 0 0 16px;
+}
+
+.operator-page__button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.operator-page__button {
+  padding: 10px 14px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #e5e7eb;
+}
+
+.operator-page__button:hover:not(:disabled) {
+  background: #334155;
+}

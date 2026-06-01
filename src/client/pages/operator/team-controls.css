@@ -1,0 +1,39 @@
+.team-controls {
+  padding: 20px;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  background: #0f172a;
+}
+
+.team-controls__title {
+  margin: 0 0 16px;
+}
+
+.team-controls__group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.team-controls__label {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.team-controls__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.team-controls__button {
+  padding: 10px 14px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #e5e7eb;
+}
+
+.team-controls__button:hover:not(:disabled) {
+  background: #334155;
+}
