@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 
 import type { GameEvent } from "../../../domain/game/game-event.ts";
 import type { ServerMessage } from "../../../domain/game/server-message";
-import { type GameSnapshot, getGameHistory } from "../../shared/api/game-api";
-import { createGameEventsUrl, getGameSnapshot } from "../../shared/api/game-api";
+import {
+  type GameSnapshot,
+  createGameEventsUrl,
+  getGameHistory,
+  getGameSnapshot,
+} from "../../shared/api/game-api";
 
 export type ConnectionStatus = "idle" | "connecting" | "connected" | "disconnected" | "error";
 
@@ -80,10 +84,21 @@ export function useGameEvents(gameId: string | null): UseGameEventsResult {
             });
           }
 
-          if (message.type === "GAME_UPDATED" && message.event) {
-            const nextEvent = message.event;
+          if (message.type === "GAME_UPDATED") {
+            if (message.event) {
+              const nextEvent = message.event;
 
-            setEvents((currentEvents) => [...currentEvents, nextEvent]);
+              setEvents((currentEvents) => [...currentEvents, nextEvent]);
+              return;
+            }
+
+            void getGameHistory(activeGameId).then((history) => {
+              if (!isActive) {
+                return;
+              }
+
+              setEvents(history.events);
+            });
           }
         };
 
