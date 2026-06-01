@@ -9,6 +9,7 @@ import { formatClock } from "../../shared/lib/format-clock";
 import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock";
 import { useNow } from "../../shared/lib/use-now";
 import { EventLog } from "../../widgets/event-log/event-log.tsx";
+import { LiveScoreboard } from "../../widgets/live-scoreboard/live-scoreboard.tsx";
 import { TeamControls } from "./team-controls.tsx";
 
 export function OperatorPage() {
@@ -67,16 +68,7 @@ export function OperatorPage() {
       <p>Status: {snapshot.state.status}</p>
       <p>Clock running: {snapshot.state.clock.isRunning ? "yes" : "no"}</p>
 
-      <section>
-        <h2>
-          {snapshot.state.home.name} {snapshot.state.home.score} : {snapshot.state.away.score}{" "}
-          {snapshot.state.away.name}
-        </h2>
-
-        <p>
-          Period {snapshot.state.period.current} / {snapshot.state.period.total}
-        </p>
-      </section>
+      <LiveScoreboard state={snapshot.state} />
 
       <section>
         <h2>Game Controls</h2>

@@ -5,6 +5,7 @@ import { formatClock } from "../../shared/lib/format-clock.ts";
 import { getDisplayRemainingMs } from "../../shared/lib/get-display-clock.ts";
 import { useNow } from "../../shared/lib/use-now.ts";
 import { EventLog } from "../../widgets/event-log/event-log.tsx";
+import { LiveScoreboard } from "../../widgets/live-scoreboard/live-scoreboard.tsx";
 
 export function ScoreboardPage() {
   const { gameId } = useParams();
@@ -33,16 +34,7 @@ export function ScoreboardPage() {
 
       <h3>{formatClock(displayRemainingMs)}</h3>
 
-      <section>
-        <h2>
-          {snapshot.state.home.name} {snapshot.state.home.score} : {snapshot.state.away.score}{" "}
-          {snapshot.state.away.name}
-        </h2>
-
-        <p>
-          Period {snapshot.state.period.current} / {snapshot.state.period.total}
-        </p>
-      </section>
+      <LiveScoreboard state={snapshot.state} />
 
       <EventLog events={events} />
     </main>
