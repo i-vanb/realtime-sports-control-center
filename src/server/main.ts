@@ -13,7 +13,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CLIENT_URL,
     credentials: false,
   }),
 );
@@ -33,5 +33,5 @@ app.use("/api", createGamesApi(gameService, sseHub));
 const port = 3001;
 
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`, gameService);
+  console.log(`Server is running on :${port}`, gameService);
 });

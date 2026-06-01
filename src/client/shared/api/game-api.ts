@@ -33,7 +33,17 @@ export type GamesListResponse = {
   games: GameSession[];
 };
 
-const API_BASE_URL = "http://localhost:3001/api";
+
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_API_URL?: string;
+  }
+  interface ImportMeta {
+    readonly env: ImportMetaEnv;
+  }
+}
+
+const API_BASE_URL: string = import.meta.env.VITE_API_URL ?? "";
 
 export async function createGame(input: CreateGameInput): Promise<GameSnapshot> {
   const response = await fetch(`${API_BASE_URL}/games`, {
